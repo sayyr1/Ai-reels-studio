@@ -13,7 +13,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 var(--font);
 button{font:inherit;color:var(--text);background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;white-space:nowrap}
 button:hover{border-color:#55565e} button.primary{background:var(--accent);border-color:var(--accent);color:#1a1a1a;font-weight:600}
 button.icon{padding:5px 8px} kbd{font:10px var(--mono);color:var(--muted);margin-left:5px}
-header{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
+header{flex-wrap:wrap;display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
 header h1{font-size:14px;margin:0 6px 0 0} .stat{color:var(--muted);font:12px var(--mono)} .sp{flex:1} #saved{font:11px var(--mono);color:var(--muted)}
 main{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
 #stage{display:flex;align-items:center;justify-content:center;min-height:0;padding:10px;background:#0c0c0d}
@@ -36,7 +36,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
 #list .w{cursor:pointer;border-radius:3px;padding:0 1px} #list .w:hover{background:rgba(255,255,255,.12)}
 #list .w.ws{background:var(--accent);color:#141416} #list .w.hit{text-decoration:underline;text-decoration-color:var(--accent)}
 #wbar{display:none;align-items:center;gap:6px;padding:6px 8px;border-top:1px solid var(--line);background:#222226;font-size:12px} #wbar.on{display:flex}
-#toolbar{display:flex;align-items:center;gap:6px;padding:6px 10px;border-top:1px solid var(--line);background:var(--panel)}
+#toolbar{flex-wrap:wrap;display:flex;align-items:center;gap:6px;padding:6px 10px;border-top:1px solid var(--line);background:var(--panel)}
 #tc{font:13px var(--mono);margin:0 8px;min-width:190px;text-align:center}
 #tlwrap{height:140px;background:#18181b;border-top:1px solid var(--line);position:relative}
 #tl{width:100%;height:100%;display:block}
@@ -50,16 +50,20 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
 #modal input{width:100%;padding:7px 9px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:12px var(--mono);margin:8px 0}
 #bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0} #bar span{display:block;height:100%;width:0;background:var(--accent)}
 #rlog{font:11px var(--mono);color:var(--muted);white-space:pre-wrap;max-height:120px;overflow:auto}
-</style>
+#subtitlePanel{display:none;flex:1;min-height:0;padding:12px;overflow:auto}#subtitlePanel h2{color:var(--accent);font-size:15px}#subtitlePanel textarea{width:100%;min-height:300px;flex:1;resize:vertical;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:10px;font:13px/1.6 var(--mono)}#subtitlePanel .actions{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}#side.subtitles-open #insp,#side.subtitles-open #find,#side.subtitles-open #wbar,#side.subtitles-open #list{display:none}#side.subtitles-open #subtitlePanel{display:flex;flex-direction:column}
+#side.editorial-open> :not(#editorialPanel){display:none!important}#side.editorial-open #editorialPanel{display:block!important}#editorialCards article{border:1px solid var(--line);padding:10px;margin:12px 0}#editorialCards p{white-space:pre-wrap}#editorialCards button{margin:4px} #tlwrap{height:190px;display:flex;flex-direction:column}#tl{height:140px;flex:none}#graphicsTrack{position:relative;height:50px;flex:none;overflow:hidden;background:#20231d;border-top:1px solid #444a35}#graphicsTrack>span{position:absolute;left:6px;top:2px;z-index:2;background:#20231d;font-size:10px}#graphicsState{position:absolute;left:95px;top:2px;color:var(--muted)}#graphicsClips button{position:absolute;top:19px;height:25px;overflow:hidden;padding:2px 5px;font-size:11px;border-color:#8d873b;background:#514e23}.graphic-layer{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;transform:none!important;pointer-events:none;z-index:3;opacity:1!important}.graphic-layer[hidden]{display:none!important}
+#tlwrap{height:230px}#graphicsTrack{height:90px;border-top:3px solid #ddc856;background:#27271d}#graphicsTrack>span{font-weight:700;color:#ffe578;font-size:12px;padding:3px 7px}#graphicsState{left:145px;top:5px}#graphicsClips button{top:32px;height:46px;background:#655d23;border:2px solid #e6d16b;color:#fff;font-size:13px;text-align:left;border-radius:6px}#focusGraphics{border-color:#ddc856;color:#ffe578}
+button:disabled{opacity:.38;cursor:not-allowed}#editorialStep{padding:10px;border-left:3px solid var(--accent);background:var(--raised);color:var(--text)} </style>
 </head>
 <body>
 <header>
   <h1>Eyeline Edit · <span id="projName">…</span></h1><button id="openProj" class="ghost" title="Open another project">Open…</button><span class="stat" id="stat"></span><span class="sp"></span><span id="saved"></span>
+  <button class="primary" id="generateSubs">Generar subt&#237;tulos</button><button id="showEditorialPanel">Ver propuestas</button><button id="editorialBtn">Preparar an&#225;lisis con Codex</button><button id="editSubs">Corregir subt&#237;tulos</button><span id="subsStatus" role="status"></span>
   <button id="revert">Revert to original cut</button><button class="primary" id="renderBtn">Export 4K…</button>
 </header>
 <main>
   <div id="stage"><div id="viewer"><span id="hud"></span></div></div>
-  <div id="side"><div id="insp"></div><input id="find" placeholder="Search the words… (Enter = next match)"><div id="wbar"><span id="wsInfo"></span><span class="sp"></span><button id="wPlay">Play from here</button><button id="wDel" class="primary">Delete words ⌫</button></div><div id="list"></div></div>
+  <div id="side"><section id="editorialPanel" style="display:none;overflow:auto;padding:12px"><h2>Propuestas visuales</h2><p id="editorialStep" role="status"></p><p id="editorialStatus" role="status"></p><button id="approveAllEditorial">Aprobar todas</button><button id="workEditorial">Preparar y ejecutar gr&#225;ficos</button><button id="executeLocal">Ejecutar recursos disponibles</button><p id="workStatus" role="status"></p><button id="loadEditorial">Cargar propuestas de Codex</button><div id="editorialCards"></div><button id="closeEditorial">Volver a subt&#237;tulos</button></section><section id="subtitlePanel"><h2>Subt&#237;tulos</h2><p>Corrige palabras y tiempos. Guarda para conservar los cambios.</p><div class="actions"><button id="saveSideSubs" class="primary">Guardar</button><button id="closeSideSubs">Volver a clips</button></div><span id="sideSubsStatus" role="status"></span><textarea id="sideSubsText" aria-label="Subtitulos editables"></textarea></section><div id="insp"></div><input id="find" placeholder="Search the words… (Enter = next match)"><div id="wbar"><span id="wsInfo"></span><span class="sp"></span><button id="wPlay">Play from here</button><button id="wDel" class="primary">Delete words ⌫</button></div><div id="list"></div></div>
 </main>
 <div id="toolbar">
   <button class="icon" id="undo" title="Undo ⌘Z">↶</button><button class="icon" id="redo" title="Redo ⇧⌘Z">↷</button>
@@ -68,10 +72,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
   <button class="icon" id="prevCut" title="Previous cut ↑">⏮</button><button id="play" style="min-width:76px">▶ Play</button><button class="icon" id="nextCut" title="Next cut ↓">⏭</button>
   <span id="tc">0:00:00 / 0:00:00</span>
   <span class="sp"></span>
-  <button id="fine">Fine-tune edges</button>
+  
+  <button id="fitTimeline">Ver todo el clip</button><button id="focusGraphics">Ver gr&#225;ficos</button><button id="fine">Fine-tune edges</button>
   <button class="icon" id="zout">−</button><input id="zoom" type="range" min="0" max="100" value="35" style="width:140px"><button class="icon" id="zin">+</button>
 </div>
-<div id="tlwrap"><canvas id="tl"></canvas></div>
+<div id="tlwrap"><canvas id="tl"></canvas><div id="graphicsTrack"><span>V2 ? GR&#193;FICOS</span><div id="graphicsClips"></div><small id="graphicsState">Esperando capas renderizadas</small></div></div>
 <div id="drawer">
   <div class="edge"><div class="hd"><b>IN</b><span id="inInfo"></span><span class="sp"></span><button data-n="in,-1">−1f</button><button data-n="in,1">+1f</button></div><canvas id="cvIn"></canvas></div>
   <div class="edge"><div class="hd"><b>OUT</b><span id="outInfo"></span><span class="sp"></span><button data-n="out,-1">−1f</button><button data-n="out,1">+1f</button></div><canvas id="cvOut"></canvas></div>
@@ -96,13 +101,13 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
   <p style="margin:0 0 10px;opacity:.8">Paste the path of the project folder (the one with <b>takes</b> and <b>edit</b> inside).</p>
   <div style="display:flex;gap:8px"><input id="pickPath" style="flex:1" placeholder="e.g. D:\Projects\Example Video"><button id="pickGo">Open</button></div>
   <p id="pickErr" style="color:#f88"></p>
-  <h3 style="margin:12px 0 6px">Recent</h3><div id="pickList" style="display:flex;flex-direction:column;gap:4px"></div>
+  <hr><label>Elegir un video de tu biblioteca <input id="videoFile" type="file" accept="video/*,.mkv,.m4v"></label><p id="importStatus"></p><h3 style="margin:12px 0 6px">Recent</h3><div id="pickList" style="display:flex;flex-direction:column;gap:4px"></div>
 </div></div>
 <div id="modal"><div class="box">
-  <h2 style="margin:0 0 4px;font-size:16px">Export the 4K final cut</h2>
+  <h2 style="margin:0 0 4px;font-size:16px">Exportar montaje y gr?ficos</h2>
   <div class="help">Built from the original camera files and prompter audio. Unchanged clips are reused, so only what you edited is re-encoded. The camera drive must be connected. Output (about 5 GB):</div>
   <input id="outPath"><div id="bar"><span></span></div><div id="rlog"></div>
-  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button id="reveal" style="display:none">Show in folder</button><button id="closeM">Close</button><button id="goAudio">Export audio only (WAV)</button><button id="goText" title="Transcribes the final cut audio: script.txt, words.tsv, subtitles.srt">Export transcript</button><button class="primary" id="goRender">Export video</button></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button id="reveal" style="display:none">Show in folder</button><button id="closeM">Close</button><button id="goAudio">Export audio only (WAV)</button><button id="goText" title="Whisper local en espa?ol">Generar subt?tulos (espa?ol)</button><button onclick="window.open('/subtitles.html','_blank')">Corregir subt?tulos</button><button class="primary" id="goRender">Exportar con gr?ficos</button></div>
 </div></div>
 <script>
 const $ = s => document.querySelector(s);
@@ -119,7 +124,7 @@ const isChanged = c => c.origIn != null && (Math.abs(c.cutIn - c.origIn) > 0.004
 const players = {};
 function makePlayers(takes) { for (const t of takes) players[t] = [0, 1].map(() => { const v = document.createElement("video"); v.src = `/media/${t}.mp4`; v.dataset.take = t; v.preload = "auto"; v.playsInline = true; $("#viewer").appendChild(v); return v; }); }
 let active = null, playing = false, cur = 0, nextPrep = null, playhead = 0, stopAtT = null;
-function show(v, zoom) { for (const t in players) for (const p of players[t]) { p.classList.toggle("on", p === v); if (p !== v) p.pause(); } v.style.transform = zoom === 1 ? "scale(1.1003)" : zoom === 2 ? "scale(1.05)" : "none"; active = v; }
+function show(v, zoom) { if(v.videoWidth&&v.videoHeight)$("#viewer").style.aspectRatio=v.videoWidth+" / "+v.videoHeight; for (const t in players) for (const p of players[t]) { p.classList.toggle("on", p === v); if (p !== v) p.pause(); } v.style.transform = zoom === 1 ? "scale(1.1003)" : zoom === 2 ? "scale(1.05)" : "none"; active = v; }
 function seek(v, t) { return new Promise(r => { if (Math.abs(v.currentTime - t) < 0.005 && v.readyState >= 2) return r(); const done = () => r(); v.addEventListener("seeked", done, { once: true }); v.currentTime = t; setTimeout(done, 1200); }); }
 const idle = take => players[take].find(p => p !== active) || players[take][0];
 const takeOf = v => v.dataset.take;
@@ -425,6 +430,103 @@ $("#silClose").onclick = () => { $("#silM").style.display = "none"; };
 $("#silGo").onclick = () => { const r = planPauses(+$("#silMin").value, +$("#silKeep").value, +$("#silThr").value, $("#silInside").checked);
   snapshot(); plan = r.out; sel = Math.min(sel, plan.length - 1); $("#silM").style.display = "none"; changed(); showFrameAt(Math.min(playhead, total() - 0.01)); };
 
+// Local Spanish transcription controls, independent of the export dialog.
+let subtitlePoll;
+async function subtitleProgress(){
+ try{const r=await fetch('/api/transcribe'),job=await r.json();if(!r.ok)throw Error('No se pudo consultar la transcripcion');
+ $('#generateSubs').disabled=job.running;
+ if(job.running){$('#subsStatus').textContent=job.phase==='audio'?'Preparando audio...':'Transcribiendo con Whisper...';subtitlePoll=setTimeout(subtitleProgress,1500);}
+ else {$('#subsStatus').textContent=job.error?'Error: '+job.error:'Subtitulos listos.';if(!job.error)await showSubtitlePanel();}
+ }catch(e){$('#generateSubs').disabled=false;$('#subsStatus').textContent=e.message;}
+}
+$('#generateSubs').onclick=async()=>{
+ if(subtitleDirty){$('#subsStatus').textContent='Guarda tus correcciones antes de regenerar.';return;}
+ if(!plan.length){$('#subsStatus').textContent='Primero elige un video.';return;}
+ $('#generateSubs').disabled=true;$('#subsStatus').textContent='Preparando audio...';
+ try{await save();const r=await fetch('/api/transcribe',{method:'POST',body:'{}'}),d=await r.json();if(!r.ok||d.error)throw Error(d.error||'No se pudo iniciar');clearTimeout(subtitlePoll);subtitlePoll=setTimeout(subtitleProgress,1000);}
+ catch(e){$('#generateSubs').disabled=false;$('#subsStatus').textContent=e.message;}
+};
+let subtitleDirty=false;
+async function showSubtitlePanel(){
+ $('#side').classList.remove('editorial-open');
+ try{if(subtitleDirty){$('#side').classList.add('subtitles-open');return;}const r=await fetch('/api/subtitles'),d=await r.json();if(!r.ok)throw Error(d.error);$('#sideSubsText').value=d.text||'';$('#sideSubsStatus').textContent=d.text?'':'Todavia no hay subtitulos generados.';$('#side').classList.add('subtitles-open');}
+ catch(e){$('#subsStatus').textContent=e.message;}
+}
+$('#editSubs').onclick=()=>{$('#side').classList.remove('editorial-open');showSubtitlePanel();};
+$('#sideSubsText').oninput=()=>{subtitleDirty=true;$('#editorialBtn').disabled=true;$('#sideSubsStatus').textContent='Cambios sin guardar';};
+$('#closeSideSubs').onclick=()=>$('#side').classList.remove('subtitles-open');
+$('#saveSideSubs').onclick=async()=>{try{const r=await fetch('/api/subtitles',{method:'POST',body:JSON.stringify({text:$('#sideSubsText').value})}),d=await r.json();if(!r.ok)throw Error(d.error);subtitleDirty=false;$('#sideSubsStatus').textContent='Correcciones guardadas.';refreshEditorialWorkflow();}catch(e){$('#sideSubsStatus').textContent=e.message;}};
+addEventListener('beforeunload',e=>{if(subtitleDirty){e.preventDefault();e.returnValue='';}});
+
+
+let editorialWorkflowBusy=false,editorialActionBusy=false,editorialCurrentStep="unknown";
+async function refreshEditorialWorkflow(){
+ if(editorialWorkflowBusy||editorialActionBusy)return;editorialWorkflowBusy=true;
+ const buttons={prepare:'editorialBtn',load:'loadEditorial',approveAll:'approveAllEditorial',work:'workEditorial'};
+ try{const r=await fetch('/api/editorial/state'),state=await r.json();if(!r.ok)throw Error(state.error||'No se pudo consultar la etapa');
+ for(const [key,id]of Object.entries(buttons)){const button=$('#'+id);button.disabled=!state.actions[key]||(key==='prepare'&&subtitleDirty);button.title=button.disabled?state.message:'';}
+ editorialCurrentStep=state.step;$('#editorialStep').textContent=state.message;
+ }catch(e){for(const id of Object.values(buttons))$('#'+id).disabled=true;$('#editorialStep').textContent='No se pudo consultar la etapa. Revisa la conexi?n con Eyeline.';}
+ finally{editorialWorkflowBusy=false;}
+}
+$('#showEditorialPanel').onclick=async()=>{try{const r=await fetch('/api/editorial'),data=await r.json();if(!r.ok)throw Error(data.error);showEditorial(data);await refreshEditorialWorkflow();}catch(e){$('#subsStatus').textContent=e.message;}};
+for(const id of ['editorialBtn','loadEditorial','approveAllEditorial','workEditorial'])$('#'+id).disabled=true;
+setInterval(refreshEditorialWorkflow,2500);refreshEditorialWorkflow();
+
+async function editorialRequest(path,body){
+ if(editorialActionBusy)throw Error('Espera a que termine la acci?n actual.');
+ editorialActionBusy=true;
+ for(const id of ['editorialBtn','loadEditorial','approveAllEditorial','workEditorial'])$('#'+id).disabled=true;
+ try{const r=await fetch(path,{method:'POST',body:JSON.stringify(body)}),d=await r.json();if(!r.ok)throw Error(d.error||'Error de analisis');return d;}
+ finally{editorialActionBusy=false;setTimeout(refreshEditorialWorkflow,0);}
+}
+
+function showEditorial(data){
+ $('#side').classList.add('editorial-open');$('#editorialCards').replaceChildren();$('#editorialStatus').textContent=(data.stale?'Propuesta desactualizada. ':'')+(data.summary||'')+(data.cached?' (Resultado reutilizado)':'');if(data.status==='CODEX_REQUIRED')$('#editorialStatus').textContent='Solicitud preparada. En Codex pide: Analiza '+data.requestPath+' y guarda la respuesta en '+data.responsePath+'. Luego pulsa Cargar propuestas de Codex. No se ha llamado ninguna API.';
+ for(const proposal of data.proposals||[]){const article=document.createElement('article'),title=document.createElement('h3'),copy=document.createElement('p'),evidence=document.createElement('p'),reason=document.createElement('p');title.textContent=proposal.graphic+' ? '+proposal.start.toFixed(2)+'?'+proposal.end.toFixed(2)+' s ? '+proposal.status;copy.textContent=JSON.stringify(proposal.parameters,null,2);evidence.textContent='SRT: '+proposal.evidence;reason.textContent='Movimiento: '+proposal.motion+' ? '+proposal.reason+' ? Alternativas: '+(proposal.alternatives||[]).map(a=>a.treatment+': '+a.tradeoff).join(' | ')+' ? Requisitos: '+(proposal.requirements||[]).join(', ')+' ? Ubicacion pendiente de revisar con el encuadre.';article.append(title,copy,evidence,reason);
+ if(proposal.stages){const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Secuencia de composicion ? '+(proposal.executionStatus||'pendiente');details.append(summary);for(const stage of proposal.stages){const row=document.createElement('p');row.textContent=stage.start.toFixed(2)+' - '+stage.end.toFixed(2)+' s ? '+stage.compositionMode+' ? '+stage.intent+' ? Continuidad: '+stage.continuity+' ? '+stage.motionEvents.map(e=>e.phase+': '+e.behavior).join(' / ');details.append(row);}article.append(details);}
+
+ for(const [label,status] of [['Aprobar','approved'],['Rechazar','rejected'],['Pendiente','pending']]){const button=document.createElement('button');button.textContent=label;button.disabled=!!data.stale;button.onclick=async()=>{try{showEditorial(await editorialRequest('/api/editorial/review',{id:proposal.id,status}));}catch(e){$('#editorialStatus').textContent=e.message;}};article.append(button);}$('#editorialCards').append(article);}
+}
+$('#approveAllEditorial').onclick=async()=>{try{showEditorial(await editorialRequest('/api/editorial/approve-all',{}));}catch(e){$('#editorialStatus').textContent=e.message;}};
+$('#workEditorial').onclick=async()=>{try{const result=await editorialRequest('/api/editorial/work',{});$('#workStatus').textContent='Ejecuci?n local iniciada. Las capas compatibles aparecer?n autom?ticamente; solo las excepciones volver?n a Codex.';}catch(e){$('#workStatus').textContent=e.message;}};
+$('#executeLocal').onclick=async()=>{try{await editorialRequest('/api/editorial/execute',{});refreshLocalExecution();}catch(e){$('#workStatus').textContent=e.message;}};
+$('#loadEditorial').onclick=async()=>{try{showEditorial(await editorialRequest('/api/editorial/load',{}));}catch(e){$('#editorialStatus').textContent=e.message;}};
+$('#editorialBtn').onclick=async()=>{
+ if(subtitleDirty){$('#subsStatus').textContent='Guarda primero las correcciones de subtitulos.';return;}
+ const button=$('#editorialBtn');button.disabled=true;$('#side').classList.add('editorial-open');$('#editorialStatus').textContent='Preparando solicitud local...';
+ try{showEditorial(await editorialRequest('/api/editorial',{}));}catch(e){$('#editorialStatus').textContent=e.message;}finally{await refreshEditorialWorkflow();}
+};
+$('#closeEditorial').onclick=()=>{$('#side').classList.remove('editorial-open');showSubtitlePanel();};
+
+async function refreshLocalExecution(){
+ try{const r=await fetch('/api/editorial/execution'),job=await r.json();if(!r.ok)return;
+ $('#executeLocal').disabled=job.status==='running'||!['work-prepared','work-error'].includes(editorialCurrentStep);
+ if(job.status==='running')$('#workStatus').textContent='Render local en curso, sin llamadas de IA.';
+ else if(job.status==='ready')$('#workStatus').textContent='Recursos terminados o reutilizados; capas incorporadas al timeline.';
+ else if(job.status==='exceptions')$('#workStatus').textContent='Solo requieren intervenci?n: '+job.exceptions.map(e=>'Propuesta '+e.proposalId+': '+e.reason).join(' | ');
+ else if(job.status==='error')$('#workStatus').textContent='Error local: '+job.error;
+ }catch(e){}setTimeout(refreshLocalExecution,2500);
+}
+$('#executeLocal').disabled=true;refreshLocalExecution();
+let renderedGraphics=[],graphicsKey='';
+async function refreshGraphics(){
+ try{const r=await fetch('/api/editorial/layers'),data=await r.json();if(!r.ok)throw Error(data.error);const key=JSON.stringify(data);if(key!==graphicsKey){graphicsKey=key;renderedGraphics=data.layers||[];document.querySelectorAll('.graphic-layer').forEach(e=>e.remove());$('#graphicsClips').replaceChildren();
+ for(const layer of renderedGraphics){const node=document.createElement(layer.type==='video'?'video':'img');node.className='graphic-layer';node.hidden=true;node.src=layer.url;node.dataset.layer=layer.id;if(layer.type==='video'){node.muted=true;node.playsInline=true;node.preload='auto';}$('#viewer').append(node);const clip=document.createElement('button');clip.textContent=layer.name+' ? '+layer.start.toFixed(1)+'?'+layer.end.toFixed(1)+' s';clip.title='Capa animada '+layer.name+' ? pulsa para verla';clip.dataset.layer=layer.id;clip.onclick=()=>{stop();playhead=layer.start+.001;showFrameAt(playhead);draw();};$('#graphicsClips').append(clip);}
+ $('#graphicsState').textContent=data.status==='stale'?'Capas desactualizadas: revisar analisis':renderedGraphics.length?'Capas cargadas automaticamente':'Esperando capas renderizadas';}
+ }catch(e){$('#graphicsState').textContent=e.message;}
+ setTimeout(refreshGraphics,3000);
+}
+function syncGraphics(){
+ for(const layer of renderedGraphics){const node=document.querySelector('.graphic-layer[data-layer="'+layer.id+'"]'),button=document.querySelector('#graphicsClips [data-layer="'+layer.id+'"]');if(!node)continue;const visible=playhead>=layer.start&&playhead<layer.end;node.hidden=!visible;
+ if(layer.type==='video'){const time=Math.max(0,playhead-layer.start);if(node.readyState&&Math.abs(node.currentTime-time)>.09)node.currentTime=time;if(!visible||!playing){if(!node.paused)node.pause();}else if(node.paused)node.play().catch(()=>{});}
+ button.style.left=(layer.start*pps-scrollX)+'px';button.style.width=Math.max(20,(layer.end-layer.start)*pps)+'px';}
+ requestAnimationFrame(syncGraphics);
+}
+$('#fitTimeline').onclick=()=>{if(!total())return;scrollX=0;pps=Math.max(.6,Math.min(400,(cv.clientWidth-40)/total()));$('#zoom').value=ppsToZoom(pps);size();};
+$('#focusGraphics').onclick=()=>{$('#fitTimeline').click();if(renderedGraphics.length){stop();playhead=renderedGraphics[0].start+.6;showFrameAt(playhead);draw();}else $('#graphicsState').textContent='No hay capas renderizadas para este proyecto';};
+refreshGraphics();requestAnimationFrame(syncGraphics);
+
 // ---------------- export ----------------
 let poll = null;
 $("#renderBtn").onclick = () => { $("#modal").style.display = "flex"; $("#outPath").value ||= meta.defaultOut; checkRender(); };
@@ -451,6 +553,12 @@ async function openPath(p) {
   if (r.error) { $("#pickErr").textContent = r.error; return; }
   location.reload();
 }
+$("#videoFile").onchange = async e => {
+ const file=e.target.files[0];if(!file)return;
+ $("#importStatus").textContent="Subiendo y preparando vista previa? No cierres esta ventana.";e.target.disabled=true;
+ try {const response=await fetch('/api/import-video',{method:'POST',headers:{'X-Filename':encodeURIComponent(file.name)},body:file});const data=await response.json();if(!response.ok)throw Error(data.error);location.reload();}
+ catch(error){$("#importStatus").textContent=error.message;e.target.disabled=false;}
+};
 $("#pickGo").onclick = () => openPath($("#pickPath").value);
 $("#openProj").onclick = showPicker;
 function showRelink(missing) {
@@ -465,7 +573,7 @@ $("#relinkGo").onclick = async () => {
 // ---------------- boot ----------------
 (async () => {
   const m0 = await fetch("/api/meta"); if (m0.status === 409) return showPicker();
-  meta = await m0.json(); FPS = meta.fps; $("#projName").textContent = meta.project; document.title = `Eyeline Edit · ${meta.project}`;
+  meta = await m0.json(); fetch('/api/transcribe').then(r=>r.json()).then(job=>{if(job.running)subtitleProgress();}); fetch('/api/subtitles').then(r=>r.json()).then(d=>{if(d.text)showSubtitlePanel();}); FPS = meta.fps; $("#projName").textContent = meta.project; document.title = `Eyeline Edit · ${meta.project}`;
   makePlayers(meta.previews); showRelink(meta.missingFootage);
   const planResponse = await fetch("/api/plan"); planRevision = planResponse.headers.get("ETag");
   plan = await planResponse.json(); setStretch();
@@ -474,7 +582,7 @@ $("#relinkGo").onclick = async () => {
   // Initial display must not silently rewrite the project.
   for (const t of meta.previews) { fetch(`/api/env?take=${t}`).then(r => r.arrayBuffer()).then(b => { env[t] = new Uint8Array(b); draw(); });
     fetch(`/api/words?take=${t}&from=0&to=99999`).then(r => r.json()).then(w => { words[t] = w; draw(); renderList(); }); }
-  pps = zoomToPps(+$("#zoom").value); size(); renderSide(); if (plan.length) showFrameAt(0.001);
+  pps = plan.length ? Math.max(.6,Math.min(400,(cv.clientWidth-40)/total())) : zoomToPps(+$("#zoom").value); $("#zoom").value=ppsToZoom(pps); size(); renderSide(); if (plan.length) showFrameAt(0.001);
 })();
 </script>
 </body>

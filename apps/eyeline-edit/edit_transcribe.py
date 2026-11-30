@@ -3,6 +3,7 @@
 # dependencies = [
 #   "numpy", "soundfile", "imageio-ffmpeg",
 #   "mlx-whisper; sys_platform == 'darwin' and platform_machine == 'arm64'",
+#   "av==16.1.0",
 #   "faster-whisper; sys_platform != 'darwin' or platform_machine != 'arm64'",
 # ]
 # ///
@@ -47,18 +48,20 @@ print("transcribing (the first run downloads the speech model, about 1.5 GB)..."
 segments = []   # [{text, no_speech, words: [(start, end, word, prob)]}]
 try:
     import mlx_whisper
-    r = mlx_whisper.transcribe(str(tmp), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="en",
+    r = mlx_whisper.transcribe(str(tmp), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="es",
                                word_timestamps=True, condition_on_previous_text=False, temperature=0.0)
     for s in r["segments"]:
         segments.append({"text": s["text"], "no_speech": s.get("no_speech_prob", 0),
                          "words": [(w["start"], w["end"], w["word"], w.get("probability", 1)) for w in s.get("words", [])]})
 except ImportError:
     from faster_whisper import WhisperModel
+    cached = [p for name in MODELS if "faster-whisper" in name for p in (HUB / name / "snapshots").glob("*") if (p / "model.bin").exists()]
+    model_name = str(cached[0]) if cached else "large-v3-turbo"
     try:
-        model = WhisperModel("large-v3-turbo", device="cuda", compute_type="float16")
+        model = WhisperModel(model_name, device="cuda", compute_type="float16")
     except Exception:
-        model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(str(tmp), language="en", word_timestamps=True, condition_on_previous_text=False, temperature=0.0)
+        model = WhisperModel(model_name, device="cpu", compute_type="int8")
+    segs, _ = model.transcribe(str(tmp), language="es", word_timestamps=True, condition_on_previous_text=False, temperature=0.0)
     for s in segs:
         segments.append({"text": s.text, "no_speech": s.no_speech_prob,
                          "words": [(w.start, w.end, w.word, w.probability) for w in (s.words or [])]})

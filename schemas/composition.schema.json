@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Reels layered composition v2",
+  "type": "object",
+  "required": ["version", "width", "height", "fps", "duration", "source", "source_sha256", "source_segments", "audio", "events", "coverage", "policies", "approval"],
+  "properties": {
+    "version": {"const": 2},
+    "width": {"const": 1080},
+    "height": {"const": 1920},
+    "fps": {"type": "string"},
+    "duration": {"type": "number", "exclusiveMinimum": 0},
+    "source": {"type": "string"},
+    "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "audio": {"type": "object", "required": ["policy"], "properties": {"policy": {"const": "copy-source-stream"}}},
+    "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+    "coverage": {"type": "array", "minItems": 1},
+    "policies": {"type": "object", "required": ["editorial", "composition", "board_design", "motion", "visual_qa"]}
+  },
+  "$defs": {
+    "box": {"type": "object", "required": ["x", "y", "width", "height"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}, "width": {"type": "number", "exclusiveMinimum": 0}, "height": {"type": "number", "exclusiveMinimum": 0}}},
+    "event": {
+      "type": "object",
+      "required": ["id", "composition_mode", "board_id", "start_time", "end_time", "position", "anchor", "width", "height", "scale", "opacity", "z_index", "camera_visible", "camera_crop", "camera_position", "face_protection", "entrance_animation", "exit_animation", "transition", "subtitle_policy", "data_bindings", "editorial_reason", "source_cues", "confidence"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "composition_mode": {"enum": ["CAMERA_ONLY", "GRAPHIC_OVERLAY", "LOWER_THIRD", "UPPER_THIRD", "SIDE_PANEL", "FULL_SCREEN_BOARD", "CAMERA_PICTURE_IN_PICTURE", "BOARD_WITH_CAMERA_FOREGROUND", "SPLIT_SCREEN", "STACKED_COMPOSITION"]},
+        "start_time": {"type": "number", "minimum": 0},
+        "end_time": {"type": "number", "exclusiveMinimum": 0},
+        "anchor": {"const": "top-left"},
+        "scale": {"type": "number", "exclusiveMinimum": 0},
+        "opacity": {"type": "number", "minimum": 0, "maximum": 1},
+        "camera_visible": {"type": "boolean"},
+        "camera_position": {"oneOf": [{"$ref": "#/$defs/box"}, {"type": "null"}]},
+        "data_bindings": {"type": "object"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "source_cues": {"type": "array", "minItems": 1},
+        "editorial_reason": {"type": "string", "minLength": 1},
+        "transition": {"type": "object", "required": ["type", "duration"], "properties": {"type": {"enum": ["cut", "fade"]}, "duration": {"type": "number", "minimum": 0}}}
+      }
+    }
+  }
+}

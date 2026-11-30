@@ -1,0 +1,48 @@
+﻿{
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16"
+  },
+  "safeArea": {
+    "top": 150,
+    "bottom": 320,
+    "left": 72,
+    "right": 180
+  },
+  "layouts": {
+    "V1": {
+      "name": "Overlay",
+      "camera": "fullscreen",
+      "background": "transparent",
+      "placement": "adaptive",
+      "avoidFace": true,
+      "avoidCaptions": true
+    },
+    "V2": {
+      "name": "Split",
+      "board": {
+        "x": 72,
+        "y": 150,
+        "width": 828,
+        "height": 870
+      },
+      "camera": {
+        "x": 0,
+        "y": 1080,
+        "width": 1080,
+        "height": 840
+      }
+    },
+    "V3": {
+      "name": "Full board",
+      "camera": false,
+      "board": {
+        "x": 72,
+        "y": 150,
+        "width": 828,
+        "height": 1450
+      }
+    }
+  }
+}

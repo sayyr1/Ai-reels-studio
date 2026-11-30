@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "description": "Vertical variants using the local Sirio library. Resource correspondence is by motion mechanics; it does not identify the exact file used in a reference render.",
+  "resources": [
+    {"id":"EPFundingOverlay","kind":"funding","source_board":"P237Highlighter","source":"templates/design/animated/boards/P237Highlighter.html","roles":["heading","first","second","highlight"],"transparent":true,"width":828,"height":240,"bindings":["heading","items"]},
+    {"id":"EPRepaymentFlow","kind":"flow","source_board":"C245NodeGraph","source":"templates/design/animated/boards/C245NodeGraph.html","roles":["heading","first","second","third","link1","link2"],"transparent":true,"width":828,"height":240,"bindings":["heading","items"]},
+    {"id":"EPIncomeContrast","kind":"contrast","source_board":"P237Highlighter","source":"templates/design/animated/boards/P237Highlighter.html","roles":["heading","first","second","highlight1","highlight2"],"transparent":true,"width":828,"height":240,"bindings":["heading","items"]},
+    {"id":"EPCapacityEmphasis","kind":"emphasis","source_board":"D53Steps","source":"templates/design/animated/boards/D53Steps.html","roles":["heading","first","highlight"],"transparent":true,"width":828,"height":240,"bindings":["heading","items"]},
+    {"id":"EPContextPaper","kind":"paper","source_board":"B135DocHighlight","source":"templates/design/animated/boards/B135DocHighlight.html","roles":["heading","lead","first","second","third","highlight","page","context"],"transparent":false,"width":1080,"height":1920,"bindings":["heading","lead","items","note"]}
+  ],
+  "motion_sources": {
+    "reveal":{"file":"templates/design/animated/boards/D53Steps.html","keyframe":"c0","duration":9,"from":0.08,"to":0.14,"easing":"cubic-bezier(.22,1,.36,1)"},
+    "line":{"file":"templates/design/animated/boards/C245NodeGraph.html","keyframe":"k58","duration":12,"from":0.14,"to":0.22,"easing":"cubic-bezier(.65,0,.35,1)"},
+    "highlight":{"file":"templates/design/animated/boards/P237Highlighter.html","keyframe":"hl1","duration":10,"from":0.38,"to":0.50,"easing":"cubic-bezier(.65,0,.35,1)"},
+    "paper-enter":{"file":"templates/design/animated/boards/B135DocHighlight.html","keyframe":"pi","duration":12,"from":0.03,"to":0.09,"easing":"cubic-bezier(.22,1,.36,1)"},
+    "context-dim":{"file":"templates/design/animated/boards/C245NodeGraph.html","keyframe":"k64","duration":12,"from":0.66,"to":0.72,"easing":"cubic-bezier(.65,0,.35,1)"}
+  }
+}

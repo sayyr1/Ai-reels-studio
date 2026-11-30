@@ -1,0 +1,35 @@
+/* Data-driven vertical variants. No styling changes to original Sirio HTML. */
+html,body{margin:0;background:transparent;color:var(--ep-foreground,#f5f5f5)}
+*{box-sizing:border-box}#root{position:relative;overflow:hidden;font-family:var(--ep-font)}
+.reference-layer{position:absolute;inset:0;overflow:hidden}
+.reference-layer.overlay{padding:12px 20px 8px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.72) 8%,rgba(0,0,0,.72) 92%,transparent)}
+.reference-layer h1{margin:0;font-size:40px;line-height:1.08;letter-spacing:-1px;font-weight:600;color:var(--ep-foreground)}
+.reference-layer .row{position:absolute;left:20px;right:20px;top:90px;display:flex;align-items:flex-start;justify-content:space-between;gap:32px}
+.reference-layer .item{position:relative;min-width:0;font-size:54px;line-height:1.1;letter-spacing:-1.4px;font-weight:700}
+.reference-layer .item span{display:block;font-size:36px;line-height:1.2;letter-spacing:0;font-weight:400;color:#ccc;margin-bottom:10px}
+.reference-layer .accent{color:var(--ep-accent)}
+.reference-layer .underline{position:absolute;left:0;right:0;bottom:-15px;height:5px;background:var(--ep-accent);transform-origin:0 50%}
+.reference-layer .funding .item{font-size:50px;max-width:350px}
+.reference-layer .flow .row{top:78px;gap:25px}
+.reference-layer .flow .item{font-size:48px;width:230px}
+.reference-layer .flow .item span{margin-bottom:6px}
+.reference-layer .flow .item span{color:var(--ep-accent);font-size:36px}
+.reference-layer .links{position:absolute;left:20px;top:66px;width:788px;height:12px;overflow:visible}
+.reference-layer .links path{stroke:var(--ep-accent);stroke-width:3;fill:none;stroke-dasharray:700;stroke-dashoffset:700}
+.reference-layer .emphasis .row{top:88px}
+.reference-layer .emphasis .item{font-size:68px;line-height:1.12;letter-spacing:-2px}
+.reference-layer .contrast .item{font-size:52px;min-width:350px}
+.reference-layer .contrast .row{gap:50px}
+.reference-layer.paper{background:#f3f0e8;color:#161616}
+.paper-window{position:absolute;left:72px;top:150px;width:828px;height:1450px;overflow:hidden}
+.paper-page{position:absolute;left:32px;top:0;width:748px;height:1450px;transform-origin:50% 0}
+.paper-enter{position:absolute;inset:0}
+.paper-topline{position:absolute;top:0;width:748px;height:4px;background:var(--ep-accent)}
+.paper-page h1{position:absolute;top:80px;left:0;width:748px;font-size:98px;line-height:1.02;letter-spacing:-4px;font-weight:700;color:#161616}
+.paper-lead{position:absolute;top:455px;left:0;width:730px;font-size:50px;line-height:1.17;letter-spacing:-1.5px}
+.paper-rows{position:absolute;left:0;right:0;top:720px}
+.paper-row{position:relative;min-height:185px;border-top:2px solid #bbb6ac;padding-top:28px;padding-left:86px;font-size:56px;line-height:1.12;font-weight:600;letter-spacing:-1.5px}
+.paper-row .number{position:absolute;left:0;top:32px;font-size:36px;font-weight:400;color:#8e181c;letter-spacing:0}
+.paper-note{position:absolute;left:0;top:1355px;width:735px;font-size:36px;line-height:1.2;color:#5b554f}
+.paper-emphasis{position:relative;display:inline-block}
+.paper-emphasis .underline{height:10px;bottom:-16px;right:0}

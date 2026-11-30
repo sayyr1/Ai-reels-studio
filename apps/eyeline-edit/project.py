@@ -159,7 +159,11 @@ class Project:
 
     def renders_dir(self):
         d = self.local().get("rendersDir") or str(Path.home() / ("Videos" if os.name == "nt" else "Movies") / "Eyeline Edit" / self.name)
-        Path(d).mkdir(parents=True, exist_ok=True)
+        try:
+            Path(d).mkdir(parents=True, exist_ok=True)
+        except PermissionError:
+            d = str(self.path / "renders")
+            Path(d).mkdir(parents=True, exist_ok=True)
         return Path(d)
 
     # ---- camera files (relinking) ----

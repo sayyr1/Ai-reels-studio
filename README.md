@@ -165,6 +165,10 @@ The apps run locally. Browser speech recognition may use your browser vendor's s
 
 **License:** code and newly authored templates are MIT. TEIN branding is excluded from the MIT grant; its owner retains all rights. Supplied demonstration images and GIFs are documented separately in [media credits](docs/media/README.md). Third-party software and model weights retain their own licenses.
 
+## Local layered composition adapter
+
+This checkout also includes a source-preserving vertical engine: complete-SRT editorial decisions, ten explicit spatial modes, adapted Sirio boards, transparent overlays, editable HTML layers, FFmpeg composition and decoded-output QA. The direct HTML/CSS/WAAPI backend renders a local review MP4 without HyperFrames or an NLE; HyperFrames remains an optional backend. Semantic decisions and owner approvals remain explicit; scripts do not turn keyword matching into editorial understanding. See [the engine guide](docs/composition-engine.md) for executable commands, dependencies and limits. Private media and review evidence stay under `.local/`.
+
 ## More open-source workflows from TEIN AI
 
 Get updates on new AI filmmaking workflows, tools, and releases.

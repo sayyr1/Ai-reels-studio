@@ -1,0 +1,2494 @@
+{
+  "schemaVersion": 2,
+  "name": "AI reels studio",
+  "basePath": ".",
+  "defaultStyleId": "educativo-premium",
+  "defaultLayoutId": "V3",
+  "layoutRegistry": "layouts/layouts.json",
+  "sharedStylesheet": "theme.css",
+  "styleContracts": {
+    "ep-visual-v1": {
+      "description": "Identidad por variables CSS; composicion y movimiento pertenecen al board.",
+      "requiredTokens": [
+        "--ep-background",
+        "--ep-foreground",
+        "--ep-accent",
+        "--ep-muted",
+        "--ep-surface",
+        "--ep-border",
+        "--ep-font"
+      ],
+      "allowedTokenOverrides": [
+        "--ep-background",
+        "--ep-foreground",
+        "--ep-accent",
+        "--ep-muted",
+        "--ep-surface",
+        "--ep-border",
+        "--ep-font"
+      ],
+      "canvas": {
+        "width": 1080,
+        "height": 1920
+      },
+      "safeArea": {
+        "top": 150,
+        "bottom": 320,
+        "left": 72,
+        "right": 180
+      },
+      "motionOverridesAllowed": false,
+      "geometryOverridesAllowed": false,
+      "requiresVisualReviewAfterStyleChange": true
+    }
+  },
+  "styles": [
+    {
+      "id": "educativo-premium",
+      "name": "Educativo Premium",
+      "contracts": [
+        "ep-visual-v1"
+      ],
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "tokens": {
+        "--ep-background": "#101010",
+        "--ep-foreground": "#F5F5F5",
+        "--ep-accent": "#D71920",
+        "--ep-muted": "#AAAAAA",
+        "--ep-surface": "#1C1C1C",
+        "--ep-border": "#333333",
+        "--ep-font": "\"Inter\", sans-serif"
+      },
+      "defaultTokensSource": "theme.css :root (fallback para apertura individual)",
+      "designGuide": "DESIGN.md",
+      "motionGuide": "MOTION.md",
+      "checks": "checks.md",
+      "layoutRegistry": "layouts/layouts.json",
+      "status": "preview"
+    }
+  ],
+  "boards": [
+    {
+      "id": "P196Kinetic",
+      "title": "Tipografía cinética",
+      "path": "boards/P196Kinetic.html",
+      "source": "../templates/design/animated/boards/P196Kinetic.html",
+      "width": 1080,
+      "height": 1920,
+      "duration": 10.8,
+      "status": "preview",
+      "exampleContent": true,
+      "tags": [
+        "ahorro",
+        "habitos",
+        "tipografia-cinetica"
+      ],
+      "educationalPurpose": "Presentar el inicio de un habito de ahorro mediante un importe ilustrativo",
+      "sourceSHA256": "4af567609c18cff0dd9ace03d8ee7f4fbe6515981b307e59f35ca2ae445a61ca",
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "defaultLayout": "V3",
+      "styleContract": "ep-visual-v1",
+      "parameters": [
+        {
+          "id": "phrases",
+          "label": "Cuatro frases cineticas",
+          "schema": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".slam:nth-child(1)",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".slam:nth-child(2)",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".slam:nth-child(3)",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".slam:nth-child(4)",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "notes": "La tercera frase muestra un importe como texto; no existe calculo numerico.",
+          "default": [
+            "Tu ahorro",
+            "empieza con",
+            "$20",
+            "cada semana."
+          ]
+        }
+      ],
+      "parameterization": {
+        "mode": "dom-bindings",
+        "scope": ".ebs",
+        "implementedIn": "index.html#reelsStudio",
+        "notStandaloneAPI": true,
+        "numericCalculations": false,
+        "fixedStructure": [
+          "Cuatro frases y retrasos originales fijos; el importe es texto."
+        ],
+        "textEditsRequireVisualReview": true
+      },
+      "motion": {
+        "implementation": "embedded-original-css",
+        "playbackScript": "../templates/design/animated/playback.js",
+        "api": [
+          "seek",
+          "playBoard",
+          "pauseBoard",
+          "boardDuration"
+        ],
+        "styleMayOverride": false
+      }
+    },
+    {
+      "id": "D53Steps",
+      "title": "Proceso en cuatro pasos",
+      "path": "boards/D53Steps.html",
+      "source": "../templates/design/animated/boards/D53Steps.html",
+      "width": 1080,
+      "height": 1920,
+      "duration": 9,
+      "status": "preview",
+      "exampleContent": true,
+      "tags": [
+        "presupuesto",
+        "pasos",
+        "planificacion"
+      ],
+      "educationalPurpose": "Explicar cuatro acciones para organizar ingresos, gastos y ahorro",
+      "sourceSHA256": "cbe50db4c353377fca4f107dc73ca9a6dfcd8f6a48b506646029bfbec98eb39b",
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "defaultLayout": "V3",
+      "styleContract": "ep-visual-v1",
+      "parameters": [
+        {
+          "id": "heading",
+          "label": "Titular",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".title > span",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Dale un plan\na tu dinero"
+        },
+        {
+          "id": "stepLabels",
+          "label": "Textos de los cuatro pasos",
+          "schema": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".c0 > .card",
+              "matchIndex": 0,
+              "target": "lines"
+            },
+            {
+              "selector": ".c1 > .card",
+              "matchIndex": 0,
+              "target": "lines"
+            },
+            {
+              "selector": ".c2 > .card",
+              "matchIndex": 0,
+              "target": "lines"
+            },
+            {
+              "selector": ".c3 > .card",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": [
+            "Conoce\ntus ingresos",
+            "Ordena\ntus gastos",
+            "Define\ntu ahorro",
+            "Revisa\ncada mes"
+          ]
+        },
+        {
+          "id": "stepNumbers",
+          "label": "Numeracion editorial",
+          "schema": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".s0",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".s1",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".s2",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".s3",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": [
+            "01",
+            "02",
+            "03",
+            "04"
+          ]
+        }
+      ],
+      "parameterization": {
+        "mode": "dom-bindings",
+        "scope": ".ebs",
+        "implementedIn": "index.html#reelsStudio",
+        "notStandaloneAPI": true,
+        "numericCalculations": false,
+        "fixedStructure": [
+          "Cuatro pasos; progreso, posiciones y tiempos fijados por el CSS."
+        ],
+        "textEditsRequireVisualReview": true
+      },
+      "motion": {
+        "implementation": "embedded-original-css",
+        "playbackScript": "../templates/design/animated/playback.js",
+        "api": [
+          "seek",
+          "playBoard",
+          "pauseBoard",
+          "boardDuration"
+        ],
+        "styleMayOverride": false
+      }
+    },
+    {
+      "id": "C241ChartFocus",
+      "title": "Gráfico con foco",
+      "path": "boards/C241ChartFocus.html",
+      "source": "../templates/design/animated/boards/C241ChartFocus.html",
+      "width": 1080,
+      "height": 1920,
+      "duration": 12,
+      "status": "preview",
+      "exampleContent": true,
+      "tags": [
+        "ahorro",
+        "grafico-barras",
+        "progreso"
+      ],
+      "educationalPurpose": "Mostrar la acumulacion ilustrativa de ahorro y destacar el ultimo periodo",
+      "sourceSHA256": "a90016c7a97ac291698bf10d5754e86439bf89da7fa778a6d5e78c0ff8bf3a4f",
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "defaultLayout": "V3",
+      "styleContract": "ep-visual-v1",
+      "parameters": [
+        {
+          "id": "heading",
+          "label": "Titular",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".title > span",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "El ahorro\nse construye"
+        },
+        {
+          "id": "periodLabels",
+          "label": "Etiquetas de los cinco periodos",
+          "schema": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".ax",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ax",
+              "matchIndex": 1,
+              "target": "text"
+            },
+            {
+              "selector": ".ax",
+              "matchIndex": 2,
+              "target": "text"
+            },
+            {
+              "selector": ".ax",
+              "matchIndex": 3,
+              "target": "text"
+            },
+            {
+              "selector": ".ax",
+              "matchIndex": 4,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": [
+            "Ene",
+            "Feb",
+            "Mar",
+            "Abr",
+            "May"
+          ]
+        },
+        {
+          "id": "heroLabel",
+          "label": "Importe protagonista (solo texto)",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".k43 > strong",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "notes": "Cambiar el texto no recalcula alturas, proporciones ni el ahorro mensual.",
+          "default": "$500"
+        },
+        {
+          "id": "heroCaption",
+          "label": "Contexto de la cifra",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".k43 > span",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "ahorrados en mayo"
+        },
+        {
+          "id": "note",
+          "label": "Ejemplo ilustrativo",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".example-note",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Ejemplo: $100 de ahorro al mes, sin intereses."
+        }
+      ],
+      "parameterization": {
+        "mode": "dom-bindings",
+        "scope": ".ebs",
+        "implementedIn": "index.html#reelsStudio",
+        "notStandaloneAPI": true,
+        "numericCalculations": false,
+        "fixedStructure": [
+          "Cinco barras y sus alturas/top definidos en theme.css; no hay parametro de serie numerica.",
+          "La cifra $500 y la nota $100/mes son texto independiente: su coherencia debe revisarse manualmente."
+        ],
+        "textEditsRequireVisualReview": true
+      },
+      "motion": {
+        "implementation": "embedded-original-css",
+        "playbackScript": "../templates/design/animated/playback.js",
+        "api": [
+          "seek",
+          "playBoard",
+          "pauseBoard",
+          "boardDuration"
+        ],
+        "styleMayOverride": false
+      }
+    },
+    {
+      "id": "P197MaskReveal",
+      "title": "Cada peso cuenta",
+      "path": "boards/P197MaskReveal.html",
+      "source": "../templates/design/animated/boards/P197MaskReveal.html",
+      "sourceSHA256": "4e0c00d71a908e4e642e99215490678570877f7df99c64e1fe54e8e13450cf34",
+      "tags": [
+        "ahorro",
+        "habitos"
+      ],
+      "educationalPurpose": "Reforzar el ahorro consciente",
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "duration": 8.3,
+      "status": "preview",
+      "exampleContent": true,
+      "validation": {
+        "browser": "Chrome headless",
+        "canvas": "1080x1920",
+        "playback": true,
+        "seek": true,
+        "safeAreaOverflow": 0,
+        "sampleIntervalSeconds": 0.125,
+        "originalKeyframesUnchanged": true
+      },
+      "defaultLayout": "V3",
+      "styleContract": "ep-visual-v1",
+      "parameters": [
+        {
+          "id": "heading",
+          "label": "Titular",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-heading",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "El poder de empezar"
+        },
+        {
+          "id": "phrases",
+          "label": "Tres frases reveladas",
+          "schema": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".ep-mask-0 .rise",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-mask-1 .rise",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-mask-2 .rise",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": [
+            "Cada peso",
+            "que guardas",
+            "cuenta."
+          ]
+        },
+        {
+          "id": "note",
+          "label": "Nota educativa",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-note",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Un hábito financiero se construye paso a paso."
+        }
+      ],
+      "parameterization": {
+        "mode": "dom-bindings",
+        "scope": ".ebs",
+        "implementedIn": "index.html#reelsStudio",
+        "notStandaloneAPI": true,
+        "numericCalculations": false,
+        "fixedStructure": [
+          "Tres mascaras y retrasos fijos."
+        ],
+        "textEditsRequireVisualReview": true
+      },
+      "motion": {
+        "implementation": "embedded-original-css",
+        "playbackScript": "../templates/design/animated/playback.js",
+        "api": [
+          "seek",
+          "playBoard",
+          "pauseBoard",
+          "boardDuration"
+        ],
+        "styleMayOverride": false
+      }
+    },
+    {
+      "id": "P198Odometer",
+      "title": "Los gastos pequeños suman",
+      "path": "boards/P198Odometer.html",
+      "source": "../templates/design/animated/boards/P198Odometer.html",
+      "sourceSHA256": "5298ec6b2e8b31877db3d90d352bc25e0c69b92e133f477cacad82e057b7a4a4",
+      "tags": [
+        "gastos",
+        "presupuesto"
+      ],
+      "educationalPurpose": "Reconocer el coste de un gasto recurrente",
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "duration": 8,
+      "status": "preview",
+      "exampleContent": true,
+      "validation": {
+        "browser": "Chrome headless",
+        "canvas": "1080x1920",
+        "playback": true,
+        "seek": true,
+        "safeAreaOverflow": 0,
+        "sampleIntervalSeconds": 0.125,
+        "originalKeyframesUnchanged": true
+      },
+      "defaultLayout": "V3",
+      "styleContract": "ep-visual-v1",
+      "parameters": [
+        {
+          "id": "heading",
+          "label": "Titular",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-heading",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Un gasto pequeño.\nUna suma real."
+        },
+        {
+          "id": "context",
+          "label": "Contexto",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-odo-label",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Ejemplo: un gasto diario"
+        },
+        {
+          "id": "currencySymbol",
+          "label": "Simbolo monetario",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-odo-unit",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "$"
+        },
+        {
+          "id": "decimalSeparator",
+          "label": "Separador visual",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-decimal",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": ","
+        },
+        {
+          "id": "digitRows",
+          "label": "Fila final de cada carrete",
+          "schema": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 24
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20
+              }
+            ],
+            "items": false
+          },
+          "bindings": [
+            {
+              "selector": ".ep-digit-0 > .odo",
+              "matchIndex": 0,
+              "target": "css-custom-property",
+              "property": "--to",
+              "encoding": {
+                "kind": "row-offset",
+                "rowHeightPx": 220
+              }
+            },
+            {
+              "selector": ".ep-digit-1 > .odo",
+              "matchIndex": 0,
+              "target": "css-custom-property",
+              "property": "--to",
+              "encoding": {
+                "kind": "row-offset",
+                "rowHeightPx": 220
+              }
+            },
+            {
+              "selector": ".ep-digit-2 > .odo",
+              "matchIndex": 0,
+              "target": "css-custom-property",
+              "property": "--to",
+              "encoding": {
+                "kind": "row-offset",
+                "rowHeightPx": 220
+              }
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "notes": "Cada indice apunta a una fila real del carrete. No es un importe numerico libre; la fila elegida modulo 10 determina el digito. Conservar 220px de alto por fila.",
+          "default": [
+            20,
+            24,
+            20
+          ]
+        },
+        {
+          "id": "conclusion",
+          "label": "Conclusion",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-odo-bottom",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Al día, también cuenta."
+        },
+        {
+          "id": "note",
+          "label": "Nota educativa",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-note",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Cifra ilustrativa: $0,40 diarios."
+        }
+      ],
+      "parameterization": {
+        "mode": "dom-bindings",
+        "scope": ".ebs",
+        "implementedIn": "index.html#reelsStudio",
+        "notStandaloneAPI": true,
+        "numericCalculations": false,
+        "fixedStructure": [
+          "Tres carretes con 21/25/21 filas, alto de 220px y retrasos originales.",
+          "No existe un parametro amount ni recalculo automatico de la nota."
+        ],
+        "textEditsRequireVisualReview": true
+      },
+      "motion": {
+        "implementation": "embedded-original-css",
+        "playbackScript": "../templates/design/animated/playback.js",
+        "api": [
+          "seek",
+          "playBoard",
+          "pauseBoard",
+          "boardDuration"
+        ],
+        "styleMayOverride": false
+      }
+    },
+    {
+      "id": "P237Highlighter",
+      "title": "Primero tu ahorro",
+      "path": "boards/P237Highlighter.html",
+      "source": "../templates/design/animated/boards/P237Highlighter.html",
+      "sourceSHA256": "16ffd65f50016d6cd4f332559e510b0ab0f7beae470ffd979099cfa5e1f33ed4",
+      "tags": [
+        "ahorro",
+        "prioridades"
+      ],
+      "educationalPurpose": "Destacar una prioridad del presupuesto",
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "duration": 10,
+      "status": "preview",
+      "exampleContent": true,
+      "validation": {
+        "browser": "Chrome headless",
+        "canvas": "1080x1920",
+        "playback": true,
+        "seek": true,
+        "safeAreaOverflow": 0,
+        "sampleIntervalSeconds": 0.125,
+        "originalKeyframesUnchanged": true
+      },
+      "defaultLayout": "V3",
+      "styleContract": "ep-visual-v1",
+      "parameters": [
+        {
+          "id": "heading",
+          "label": "Titular",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-heading",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Ponle orden\na tu dinero"
+        },
+        {
+          "id": "phrases",
+          "label": "Cuatro frases",
+          "schema": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".ep-line-0",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-line-1",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-line-2",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-line-3",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": [
+            "No ahorres",
+            "lo que sobra.",
+            "Aparta primero",
+            "tu ahorro."
+          ]
+        },
+        {
+          "id": "note",
+          "label": "Nota educativa",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-note",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Una idea para planificar tu presupuesto."
+        }
+      ],
+      "parameterization": {
+        "mode": "dom-bindings",
+        "scope": ".ebs",
+        "implementedIn": "index.html#reelsStudio",
+        "notStandaloneAPI": true,
+        "numericCalculations": false,
+        "fixedStructure": [
+          "Las bandas resaltan las frases segunda y cuarta; anchuras y tiempos fijos."
+        ],
+        "textEditsRequireVisualReview": true
+      },
+      "motion": {
+        "implementation": "embedded-original-css",
+        "playbackScript": "../templates/design/animated/playback.js",
+        "api": [
+          "seek",
+          "playBoard",
+          "pauseBoard",
+          "boardDuration"
+        ],
+        "styleMayOverride": false
+      }
+    },
+    {
+      "id": "P228CrossOut",
+      "title": "Cambia el hábito",
+      "path": "boards/P228CrossOut.html",
+      "source": "../templates/design/animated/boards/P228CrossOut.html",
+      "sourceSHA256": "a1930a1e190bfb453fc4e0dc978a7c78a83d4acf2db94689ee0312c3157fb282",
+      "tags": [
+        "habitos",
+        "planificacion"
+      ],
+      "educationalPurpose": "Contrastar impulsos y decisiones planificadas",
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "duration": 9,
+      "status": "preview",
+      "exampleContent": true,
+      "validation": {
+        "browser": "Chrome headless",
+        "canvas": "1080x1920",
+        "playback": true,
+        "seek": true,
+        "safeAreaOverflow": 0,
+        "sampleIntervalSeconds": 0.125,
+        "originalKeyframesUnchanged": true
+      },
+      "defaultLayout": "V3",
+      "styleContract": "ep-visual-v1",
+      "parameters": [
+        {
+          "id": "heading",
+          "label": "Titular",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-heading",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Cambia la pregunta"
+        },
+        {
+          "id": "oldPhrase",
+          "label": "Frase tachada",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".dim2",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Lo quiero"
+        },
+        {
+          "id": "newPhrase",
+          "label": "Frase de reemplazo",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".wri",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Lo planifico"
+        },
+        {
+          "id": "note",
+          "label": "Nota educativa",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-note",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Antes de comprar, revisa tu presupuesto."
+        }
+      ],
+      "parameterization": {
+        "mode": "dom-bindings",
+        "scope": ".ebs",
+        "implementedIn": "index.html#reelsStudio",
+        "notStandaloneAPI": true,
+        "numericCalculations": false,
+        "fixedStructure": [
+          "Trazo de tachado y recorrido del punto fijados en SVG/CSS; adaptar frases a ese ancho."
+        ],
+        "textEditsRequireVisualReview": true
+      },
+      "motion": {
+        "implementation": "embedded-original-css",
+        "playbackScript": "../templates/design/animated/playback.js",
+        "api": [
+          "seek",
+          "playBoard",
+          "pauseBoard",
+          "boardDuration"
+        ],
+        "styleMayOverride": false
+      }
+    },
+    {
+      "id": "H144MythFact",
+      "title": "Mito y realidad",
+      "path": "boards/H144MythFact.html",
+      "source": "../templates/design/animated/boards/H144MythFact.html",
+      "sourceSHA256": "2c61d6df8681e329cd8a1f359990214e46c88146230efcbd7a31dbcc3f65f896",
+      "tags": [
+        "mitos",
+        "ahorro"
+      ],
+      "educationalPurpose": "Cuestionar una creencia sobre el ahorro",
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "duration": 15.2,
+      "status": "preview",
+      "exampleContent": true,
+      "validation": {
+        "browser": "Chrome headless",
+        "canvas": "1080x1920",
+        "playback": true,
+        "seek": true,
+        "safeAreaOverflow": 0,
+        "sampleIntervalSeconds": 0.125,
+        "originalKeyframesUnchanged": true
+      },
+      "defaultLayout": "V3",
+      "styleContract": "ep-visual-v1",
+      "parameters": [
+        {
+          "id": "heading",
+          "label": "Titular",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-heading",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Ahorrar no exige\nser rico"
+        },
+        {
+          "id": "mythLabel",
+          "label": "Etiqueta del mito",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-myth-label",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "MITO"
+        },
+        {
+          "id": "myth",
+          "label": "Creencia",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-myth",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Solo puedo ahorrar\nsi gano mucho."
+        },
+        {
+          "id": "factLabel",
+          "label": "Etiqueta de realidad",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-fact-label",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "REALIDAD"
+        },
+        {
+          "id": "fact",
+          "label": "Explicacion",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-fact",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Puedo empezar\ncon una cantidad\nque pueda sostener."
+        },
+        {
+          "id": "note",
+          "label": "Nota educativa",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-note",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "El monto depende de tu situación personal."
+        }
+      ],
+      "parameterization": {
+        "mode": "dom-bindings",
+        "scope": ".ebs",
+        "implementedIn": "index.html#reelsStudio",
+        "notStandaloneAPI": true,
+        "numericCalculations": false,
+        "fixedStructure": [
+          "Dos bloques y sello con animaciones y retrasos fijos."
+        ],
+        "textEditsRequireVisualReview": true
+      },
+      "motion": {
+        "implementation": "embedded-original-css",
+        "playbackScript": "../templates/design/animated/playback.js",
+        "api": [
+          "seek",
+          "playBoard",
+          "pauseBoard",
+          "boardDuration"
+        ],
+        "styleMayOverride": false
+      }
+    },
+    {
+      "id": "C249VersusCards",
+      "title": "Dos formas de comprar",
+      "path": "boards/C249VersusCards.html",
+      "source": "../templates/design/animated/boards/C249VersusCards.html",
+      "sourceSHA256": "65602aa27bd673fb3e9a16ac344949c98030cf760df95711206981dec86deabd",
+      "tags": [
+        "comparacion",
+        "consumo"
+      ],
+      "educationalPurpose": "Comparar un gasto con un presupuesto ilustrativo",
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "duration": 12,
+      "status": "preview",
+      "exampleContent": true,
+      "validation": {
+        "browser": "Chrome headless",
+        "canvas": "1080x1920",
+        "playback": true,
+        "seek": true,
+        "safeAreaOverflow": 0,
+        "sampleIntervalSeconds": 0.125,
+        "originalKeyframesUnchanged": true
+      },
+      "defaultLayout": "V3",
+      "styleContract": "ep-visual-v1",
+      "parameters": [
+        {
+          "id": "heading",
+          "label": "Titular",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-heading",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "La misma compra.\nOtra decisión."
+        },
+        {
+          "id": "cardTitles",
+          "label": "Titulos de comparacion",
+          "schema": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".k113 .ep-versus-card > span",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".k114 .ep-versus-card > span",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": [
+            "Sin presupuesto",
+            "Con presupuesto"
+          ]
+        },
+        {
+          "id": "cardAmounts",
+          "label": "Importes mostrados (solo texto)",
+          "schema": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".k113 .ep-versus-card > strong",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".k114 .ep-versus-card > strong",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "notes": "No hay calculo de diferencias, presupuesto ni validacion de importes.",
+          "default": [
+            "$120",
+            "$80"
+          ]
+        },
+        {
+          "id": "cardCaptions",
+          "label": "Contexto de cada importe",
+          "schema": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".k113 .ep-versus-card > small",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".k114 .ep-versus-card > small",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": [
+            "Limite previsto: $100",
+            "Quedan $20 del limite"
+          ]
+        },
+        {
+          "id": "connectorLabel",
+          "label": "Conector",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".k115",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "o"
+        },
+        {
+          "id": "badge",
+          "label": "Sello de enfoque",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".k118",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Dentro del plan"
+        },
+        {
+          "id": "note",
+          "label": "Nota educativa",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-note",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Ejemplo ilustrativo: limite de gasto de $100."
+        }
+      ],
+      "parameterization": {
+        "mode": "dom-bindings",
+        "scope": ".ebs",
+        "implementedIn": "index.html#reelsStudio",
+        "notStandaloneAPI": true,
+        "numericCalculations": false,
+        "fixedStructure": [
+          "Dos tarjetas; la segunda siempre recibe el enfasis. No existe selector de ganador."
+        ],
+        "textEditsRequireVisualReview": true
+      },
+      "motion": {
+        "implementation": "embedded-original-css",
+        "playbackScript": "../templates/design/animated/playback.js",
+        "api": [
+          "seek",
+          "playBoard",
+          "pauseBoard",
+          "boardDuration"
+        ],
+        "styleMayOverride": false
+      }
+    },
+    {
+      "id": "C245NodeGraph",
+      "title": "El recorrido de tu dinero",
+      "path": "boards/C245NodeGraph.html",
+      "source": "../templates/design/animated/boards/C245NodeGraph.html",
+      "sourceSHA256": "8ae775264ed3dcef14e8125ad735595d5e007f7f1c9ee16abf94bd46deb9d679",
+      "tags": [
+        "presupuesto",
+        "flujo"
+      ],
+      "educationalPurpose": "Relacionar ingresos, gastos y metas",
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "duration": 12,
+      "status": "preview",
+      "exampleContent": true,
+      "validation": {
+        "browser": "Chrome headless",
+        "canvas": "1080x1920",
+        "playback": true,
+        "seek": true,
+        "safeAreaOverflow": 0,
+        "sampleIntervalSeconds": 0.125,
+        "originalKeyframesUnchanged": true
+      },
+      "defaultLayout": "V3",
+      "styleContract": "ep-visual-v1",
+      "parameters": [
+        {
+          "id": "heading",
+          "label": "Titular",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-heading",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Dale un destino\na cada ingreso"
+        },
+        {
+          "id": "nodeLabels",
+          "label": "Cinco etiquetas de nodos",
+          "schema": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".k64",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".k66",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".k68",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".k70",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".k72",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": [
+            "Ingreso",
+            "Gastos",
+            "Ahorro",
+            "Balance",
+            "Meta"
+          ]
+        },
+        {
+          "id": "note",
+          "label": "Nota educativa",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-note",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Esquema educativo: organiza, revisa y ajusta."
+        }
+      ],
+      "parameterization": {
+        "mode": "dom-bindings",
+        "scope": ".ebs",
+        "implementedIn": "index.html#reelsStudio",
+        "notStandaloneAPI": true,
+        "numericCalculations": false,
+        "fixedStructure": [
+          "Grafo de cinco nodos y cinco conexiones; trazos SVG y offset-path de particulas acoplados.",
+          "No hay parametro de topologia ni numero de nodos."
+        ],
+        "textEditsRequireVisualReview": true
+      },
+      "motion": {
+        "implementation": "embedded-original-css",
+        "playbackScript": "../templates/design/animated/playback.js",
+        "api": [
+          "seek",
+          "playBoard",
+          "pauseBoard",
+          "boardDuration"
+        ],
+        "styleMayOverride": false
+      }
+    },
+    {
+      "id": "H145Recap",
+      "title": "Tres ideas para tu dinero",
+      "path": "boards/H145Recap.html",
+      "source": "../templates/design/animated/boards/H145Recap.html",
+      "sourceSHA256": "7e36c46dd97a26d5d156a586e147ea210447d51e1becb2d5f66c74bfe8dcab8a",
+      "tags": [
+        "resumen",
+        "habitos"
+      ],
+      "educationalPurpose": "Recapitular tres practicas financieras",
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "duration": 14,
+      "status": "preview",
+      "exampleContent": true,
+      "validation": {
+        "browser": "Chrome headless",
+        "canvas": "1080x1920",
+        "playback": true,
+        "seek": true,
+        "safeAreaOverflow": 0,
+        "sampleIntervalSeconds": 0.125,
+        "originalKeyframesUnchanged": true
+      },
+      "defaultLayout": "V3",
+      "styleContract": "ep-visual-v1",
+      "parameters": [
+        {
+          "id": "heading",
+          "label": "Titular",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-heading",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Tres hábitos.\nUn mejor control."
+        },
+        {
+          "id": "itemNumbers",
+          "label": "Numeracion",
+          "schema": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".ep-recap-0 > span",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-recap-1 > span",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-recap-2 > span",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": [
+            "01",
+            "02",
+            "03"
+          ]
+        },
+        {
+          "id": "itemTexts",
+          "label": "Tres ideas",
+          "schema": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".ep-recap-0",
+              "matchIndex": 0,
+              "target": "direct-text-lines"
+            },
+            {
+              "selector": ".ep-recap-1",
+              "matchIndex": 0,
+              "target": "direct-text-lines"
+            },
+            {
+              "selector": ".ep-recap-2",
+              "matchIndex": 0,
+              "target": "direct-text-lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "notes": "Modificar solo nodos de texto y BR; preservar el span de numeracion y las clases animadas.",
+          "default": [
+            "Registra\ntus gastos.",
+            "Separa\ntu ahorro.",
+            "Revisa\ntu progreso."
+          ]
+        },
+        {
+          "id": "note",
+          "label": "Nota educativa",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-note",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Ideas educativas para organizar tus finanzas."
+        }
+      ],
+      "parameterization": {
+        "mode": "dom-bindings",
+        "scope": ".ebs",
+        "implementedIn": "index.html#reelsStudio",
+        "notStandaloneAPI": true,
+        "numericCalculations": false,
+        "fixedStructure": [
+          "Tres bloques y retrasos fijos; no sustituir el contenido completo de .ep-recap."
+        ],
+        "textEditsRequireVisualReview": true
+      },
+      "motion": {
+        "implementation": "embedded-original-css",
+        "playbackScript": "../templates/design/animated/playback.js",
+        "api": [
+          "seek",
+          "playBoard",
+          "pauseBoard",
+          "boardDuration"
+        ],
+        "styleMayOverride": false
+      }
+    },
+    {
+      "id": "D45Numbers",
+      "title": "Tu dinero en cifras",
+      "path": "boards/D45Numbers.html",
+      "source": "../templates/design/animated/boards/D45Numbers.html",
+      "sourceSHA256": "50b9b41063bbdcf16cd85a82b343598fcce372d4ff8e2dfba26afc10298fe925",
+      "tags": [
+        "proporciones",
+        "metas"
+      ],
+      "educationalPurpose": "Interpretar proporciones y cantidades ilustrativas",
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "duration": 8,
+      "status": "preview",
+      "exampleContent": true,
+      "validation": {
+        "browser": "Chrome headless",
+        "canvas": "1080x1920",
+        "playback": true,
+        "seek": true,
+        "safeAreaOverflow": 0,
+        "sampleIntervalSeconds": 0.125,
+        "originalKeyframesUnchanged": true
+      },
+      "defaultLayout": "V3",
+      "styleContract": "ep-visual-v1",
+      "parameters": [
+        {
+          "id": "heading",
+          "label": "Titular",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-heading",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Una fotografía\nde tu presupuesto"
+        },
+        {
+          "id": "shareCaption",
+          "label": "Contexto del porcentaje",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-share-label",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "del ingreso en gastos"
+        },
+        {
+          "id": "goalsCaption",
+          "label": "Contexto de las metas",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-goals-label",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "metas de ahorro"
+        },
+        {
+          "id": "fundCaption",
+          "label": "Contexto del fondo",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-fund-label",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "en el fondo de reserva"
+        },
+        {
+          "id": "note",
+          "label": "Nota educativa",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-note",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Cifras ilustrativas; no son una regla de reparto."
+        }
+      ],
+      "parameterization": {
+        "mode": "dom-bindings",
+        "scope": ".ebs",
+        "implementedIn": "index.html#reelsStudio",
+        "notStandaloneAPI": true,
+        "numericCalculations": false,
+        "fixedStructure": [
+          "68%, 3 y 400 estan fijados en los keyframes c68/c3/c400. No son parametros editables.",
+          "El arco corresponde a 68%; cambiar datos exige modificar keyframes y geometria juntos, fuera de este contrato."
+        ],
+        "textEditsRequireVisualReview": true
+      },
+      "motion": {
+        "implementation": "embedded-original-css",
+        "playbackScript": "../templates/design/animated/playback.js",
+        "api": [
+          "seek",
+          "playBoard",
+          "pauseBoard",
+          "boardDuration"
+        ],
+        "styleMayOverride": false
+      }
+    },
+    {
+      "id": "C108Waterfall",
+      "title": "Del precio al total",
+      "path": "boards/C108Waterfall.html",
+      "source": "../templates/design/animated/boards/C108Waterfall.html",
+      "sourceSHA256": "e8ef8fb7343b4ff77b48fb77fa711b14841614e2850363994cb1afef1bcab6cc",
+      "tags": [
+        "costes",
+        "descuentos"
+      ],
+      "educationalPurpose": "Explicar la suma de cargos y descuentos",
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "duration": 15.4,
+      "status": "preview",
+      "exampleContent": true,
+      "validation": {
+        "browser": "Chrome headless",
+        "canvas": "1080x1920",
+        "playback": true,
+        "seek": true,
+        "safeAreaOverflow": 0,
+        "sampleIntervalSeconds": 0.125,
+        "originalKeyframesUnchanged": true
+      },
+      "defaultLayout": "V3",
+      "styleContract": "ep-visual-v1",
+      "parameters": [
+        {
+          "id": "heading",
+          "label": "Titular",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-heading",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Del precio\na lo que pagas"
+        },
+        {
+          "id": "totalLabel",
+          "label": "Total mostrado (solo texto)",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-water-total",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "notes": "Etiqueta visual sin recalculo de barras o suma.",
+          "default": "$9,50"
+        },
+        {
+          "id": "totalCaption",
+          "label": "Contexto del total",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-water-caption",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Total de la compra"
+        },
+        {
+          "id": "categoryLabels",
+          "label": "Cinco categorias",
+          "schema": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".ep-water-label-0",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-water-label-1",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-water-label-2",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-water-label-3",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-water-label-4",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": [
+            "Base",
+            "Envío",
+            "Cupón",
+            "Rebaja",
+            "Total"
+          ]
+        },
+        {
+          "id": "valueLabels",
+          "label": "Importes sobre las barras (solo texto)",
+          "schema": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".ep-water-value-0",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-water-value-1",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-water-value-2",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-water-value-3",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-water-value-4",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "notes": "Las alturas y conectores estan fijados en CSS; editar etiquetas no altera datos ni geometria.",
+          "default": [
+            "$10",
+            "+$4",
+            "-$3",
+            "-$1,50",
+            "$9,50"
+          ]
+        },
+        {
+          "id": "note",
+          "label": "Nota educativa",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-note",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Ejemplo: $10 + $4 - $3 - $1,50 = $9,50."
+        }
+      ],
+      "parameterization": {
+        "mode": "dom-bindings",
+        "scope": ".ebs",
+        "implementedIn": "index.html#reelsStudio",
+        "notStandaloneAPI": true,
+        "numericCalculations": false,
+        "fixedStructure": [
+          "Barras, conectores y posiciones fijas para 10 + 4 - 3 - 1.5 = 9.5.",
+          "No existe serie de datos dinamica. Cambios numericos requieren actualizar geometria y coherencia fuera de la parametrizacion de texto."
+        ],
+        "textEditsRequireVisualReview": true
+      },
+      "motion": {
+        "implementation": "embedded-original-css",
+        "playbackScript": "../templates/design/animated/playback.js",
+        "api": [
+          "seek",
+          "playBoard",
+          "pauseBoard",
+          "boardDuration"
+        ],
+        "styleMayOverride": false
+      }
+    },
+    {
+      "id": "D44Line",
+      "title": "Avanza hacia tu meta",
+      "path": "boards/D44Line.html",
+      "source": "../templates/design/animated/boards/D44Line.html",
+      "sourceSHA256": "304446b8d7c99c7f252646fce42cb21422cf6bfba5c7841fec6a58976ee12655",
+      "tags": [
+        "metas",
+        "progreso"
+      ],
+      "educationalPurpose": "Leer el avance ilustrativo hacia una meta de ahorro",
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "duration": 11.2,
+      "status": "preview",
+      "exampleContent": true,
+      "validation": {
+        "browser": "Chrome headless",
+        "canvas": "1080x1920",
+        "playback": true,
+        "seek": true,
+        "safeAreaOverflow": 0,
+        "sampleIntervalSeconds": 0.125,
+        "originalKeyframesUnchanged": true
+      },
+      "defaultLayout": "V3",
+      "styleContract": "ep-visual-v1",
+      "parameters": [
+        {
+          "id": "heading",
+          "label": "Titular",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-heading",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Tu meta,\ncada vez más cerca"
+        },
+        {
+          "id": "context",
+          "label": "Contexto de la meta",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-line-context",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Avance del ahorro hacia una meta"
+        },
+        {
+          "id": "callout",
+          "label": "Anotacion",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".sk > .sticker",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Aporte constante"
+        },
+        {
+          "id": "note",
+          "label": "Nota educativa",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-note",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Ejemplo ilustrativo: semanas 1 a 7; no es rendimiento."
+        }
+      ],
+      "parameterization": {
+        "mode": "dom-bindings",
+        "scope": ".ebs",
+        "implementedIn": "index.html#reelsStudio",
+        "notStandaloneAPI": true,
+        "numericCalculations": false,
+        "fixedStructure": [
+          "Serie, ejes porcentuales y siete semanas fijos en SVG; offset-path del punto debe coincidir con el trazo.",
+          "No hay parametro de puntos, rendimiento ni intervalo temporal."
+        ],
+        "textEditsRequireVisualReview": true
+      },
+      "motion": {
+        "implementation": "embedded-original-css",
+        "playbackScript": "../templates/design/animated/playback.js",
+        "api": [
+          "seek",
+          "playBoard",
+          "pauseBoard",
+          "boardDuration"
+        ],
+        "styleMayOverride": false
+      }
+    },
+    {
+      "id": "C244Receipt",
+      "title": "Haz visible tu gasto",
+      "path": "boards/C244Receipt.html",
+      "source": "../templates/design/animated/boards/C244Receipt.html",
+      "sourceSHA256": "73a7eaab87c4d6767eba21858834bfd364a7013197aa13652b54e990860310f8",
+      "tags": [
+        "gastos",
+        "registro"
+      ],
+      "educationalPurpose": "Desglosar y sumar un gasto cotidiano",
+      "compatibleLayouts": [
+        "V3"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "duration": 12,
+      "status": "preview",
+      "exampleContent": true,
+      "validation": {
+        "browser": "Chrome headless",
+        "canvas": "1080x1920",
+        "playback": true,
+        "seek": true,
+        "safeAreaOverflow": 0,
+        "sampleIntervalSeconds": 0.125,
+        "originalKeyframesUnchanged": true
+      },
+      "defaultLayout": "V3",
+      "styleContract": "ep-visual-v1",
+      "parameters": [
+        {
+          "id": "heading",
+          "label": "Titular",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-heading",
+              "matchIndex": 0,
+              "target": "lines"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Los gastos\ndejan huella"
+        },
+        {
+          "id": "receiptTitle",
+          "label": "Titulo del registro",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-receipt-title",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "TU REGISTRO"
+        },
+        {
+          "id": "itemLabels",
+          "label": "Conceptos de las cuatro filas",
+          "schema": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".ep-receipt-row > span:first-child",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-receipt-row > span:first-child",
+              "matchIndex": 1,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-receipt-row > span:first-child",
+              "matchIndex": 2,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-receipt-row > span:first-child",
+              "matchIndex": 3,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": [
+            "Café",
+            "Transporte",
+            "Almuerzo",
+            "Merienda"
+          ]
+        },
+        {
+          "id": "itemAmounts",
+          "label": "Cuatro importes mostrados (solo texto)",
+          "schema": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "string"
+            }
+          },
+          "bindings": [
+            {
+              "selector": ".ep-receipt-row > span:last-child",
+              "matchIndex": 0,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-receipt-row > span:last-child",
+              "matchIndex": 1,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-receipt-row > span:last-child",
+              "matchIndex": 2,
+              "target": "text"
+            },
+            {
+              "selector": ".ep-receipt-row > span:last-child",
+              "matchIndex": 3,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "notes": "No se calcula automaticamente el total.",
+          "default": [
+            "$2",
+            "$3",
+            "$8",
+            "$2"
+          ]
+        },
+        {
+          "id": "totalCaption",
+          "label": "Etiqueta del total",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-receipt-total > span:first-child",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Total"
+        },
+        {
+          "id": "totalLabel",
+          "label": "Importe total (solo texto)",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-receipt-total > span:last-child",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "$15"
+        },
+        {
+          "id": "stamp",
+          "label": "Sello",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".k57",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "REGISTRADO"
+        },
+        {
+          "id": "note",
+          "label": "Nota educativa",
+          "schema": {
+            "type": "string"
+          },
+          "bindings": [
+            {
+              "selector": ".ep-note",
+              "matchIndex": 0,
+              "target": "text"
+            }
+          ],
+          "editMode": "preview-dom",
+          "requiresVisualReview": true,
+          "default": "Importes ilustrativos de un día: $2 + $3 + $8 + $2."
+        }
+      ],
+      "parameterization": {
+        "mode": "dom-bindings",
+        "scope": ".ebs",
+        "implementedIn": "index.html#reelsStudio",
+        "notStandaloneAPI": true,
+        "numericCalculations": false,
+        "fixedStructure": [
+          "Cuatro filas y largo de papel fijos; suma y nota requieren coherencia manual."
+        ],
+        "textEditsRequireVisualReview": true
+      },
+      "motion": {
+        "implementation": "embedded-original-css",
+        "playbackScript": "../templates/design/animated/playback.js",
+        "api": [
+          "seek",
+          "playBoard",
+          "pauseBoard",
+          "boardDuration"
+        ],
+        "styleMayOverride": false
+      }
+    }
+  ],
+  "styleRuntime": {
+    "implementation": "index.html#reelsStudio",
+    "registryTokensAuthoritativeInPreview": true,
+    "standaloneFallback": "theme.css :root",
+    "supportedChanges": [
+      "palette",
+      "font-family"
+    ],
+    "styleSelectionPreservesBoardDOM": true,
+    "styleSelectionPreservesOriginalMotion": true,
+    "otherLayoutsRequireBoardAdaptation": true,
+    "futureMotionChanges": "Requieren una implementacion de movimiento independiente; no se aplican por cambios de paleta."
+  }
+}
